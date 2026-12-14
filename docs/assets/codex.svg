@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="176" height="28" viewBox="0 0 176 28" role="img" aria-label="Built with OpenAI Codex">
+  <rect width="176" height="28" rx="7" fill="#132c35"/>
+  <path d="m10 10 4 4-4 4m7 0h6" fill="none" stroke="#65e5c6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="30" y="18.5" font-family="Arial,sans-serif" font-size="12" fill="#d7e7ea">Built with <tspan font-weight="bold" fill="white">OpenAI Codex</tspan></text>
+</svg>

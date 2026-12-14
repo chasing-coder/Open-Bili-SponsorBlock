@@ -5,6 +5,7 @@
   <p>分享跳过时间，审核社区标注，让同一个视频的每一分 P 都有独立的片段记录。</p>
   <p><img src="docs/assets/stack.svg" width="454" alt="Rust 2024 · Axum 0.8 · SQLite WAL · Apache 2.0"></p>
   <p>
+    <a href="https://chasing.dev/">官网 · chasing.dev</a> ·
     <a href="#quickstart">快速启动</a> ·
     <a href="#preview">界面预览</a> ·
     <a href="#deploy">生产部署</a> ·
@@ -104,7 +105,17 @@ curl "http://127.0.0.1:8082/api/skipSegments?videoID=BV0000000001&cid=1"
 - [生产配置模板](development/examples/obsb.example.toml) · [开发配置模板](development/examples/development.toml) · [Lua 策略示例](development/examples/policy.example.lua)
 - [Rust 服务端](development/backend/) · [浏览器界面](development/frontend/) · [反馈采集](development/training-feedback/) · [发布脚本](scripts/obsb.py)
 
-OBSB 借鉴了 [SponsorBlock](https://github.com/ajayyy/SponsorBlock) 的社区标注方式。接入时请以本项目的 BV、CID 和接口约定为准。服务基于 [Axum](https://github.com/tokio-rs/axum) 和 [SQLite WAL](https://www.sqlite.org/wal.html)。
+服务基于 [Axum](https://github.com/tokio-rs/axum) 和 [SQLite WAL](https://www.sqlite.org/wal.html)。
+
+## 致谢
+
+感谢 **Bilibili SponsorBlock（小电视空降助手）** 社区的每一位标注者。你们逐段标出的起止时间为 OBSB 提供了高质量数据，也启发了这个项目。OBSB 参照原有接口设计，方便空降助手生态中的兼容客户端接入。
+
+感谢 [SponsorBlock](https://github.com/ajayyy/SponsorBlock) 提出的社区协作方式，让一个人标出的片段可以帮更多人跳过赞助口播。
+
+[![Built with OpenAI Codex](docs/assets/codex.svg)](https://openai.com/codex/)
+
+开发过程中，我们使用 **OpenAI Codex** 作为编程工具，由 **GPT 6.3 Astra** 辅助代码重构、界面设计和文档编写。
 
 ## 许可证
 

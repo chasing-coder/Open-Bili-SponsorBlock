@@ -18,12 +18,26 @@
       </div>
       <div data-art></div>
     </section>
-    <section class="panel repository" aria-labelledby="repository-title">
-      <div class="row">
+    <nav class="panel links" aria-label="项目链接">
+      <a href="https://chasing.dev/" target="_blank" rel="noopener noreferrer">
+        <span class="tile" data-icon="home"></span>
+        <span><strong>官方网站</strong>chasing.dev</span>
+        <span data-icon="arrow"></span>
+      </a>
+      <a id="repository-link" href="https://github.com/chasing-coder/Open-Bili-SponsorBlock" target="_blank" rel="noopener noreferrer">
         <span class="tile" data-icon="code"></span>
-        <h2 id="repository-title">GitHub 仓库</h2>
-      </div>
-      <a id="repository-link" href="https://github.com/chasing-coder/Open-Bili-SponsorBlock" target="_blank" rel="noopener noreferrer">chasing-coder/Open-Bili-SponsorBlock</a>
+        <span><strong>GitHub 仓库</strong>chasing-coder/Open-Bili-SponsorBlock</span>
+        <span data-icon="arrow"></span>
+      </a>
+    </nav>
+    <section class="panel credits" aria-labelledby="credits-title">
+      <h2 id="credits-title" class="row" data-icon="spark">致谢</h2>
+      <p class="muted">感谢 <strong>Bilibili SponsorBlock（小电视空降助手）</strong>社区。大家逐段标出的跳过时间为 OBSB 提供了高质量数据，也启发了这个项目。我们参照原有接口设计，方便空降助手生态中的兼容客户端接入。</p>
+      <p class="muted">感谢 <a href="https://github.com/ajayyy/SponsorBlock" target="_blank" rel="noopener noreferrer">SponsorBlock</a> 带来的社区协作思路，让一次标注惠及更多观众。</p>
+      <dl>
+        <div><dt>开发工具</dt><dd><a href="https://openai.com/codex/" target="_blank" rel="noopener noreferrer">OpenAI Codex</a></dd></div>
+        <div><dt>辅助开发模型</dt><dd>GPT 6.3 Astra</dd></div>
+      </dl>
     </section>
   </main>
   <script type="module" src="./app.js"></script>

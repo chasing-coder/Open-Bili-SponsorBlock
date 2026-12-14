@@ -11,22 +11,39 @@ main { max-width:920px }
 h1 { margin:12px 0 20px; font-size:clamp(28px,4vw,40px) }
 .muted { line-height:1.9 }
 .muted + .muted { margin-top:12px }
-.repository {
-  display:flex;
-  justify-content:space-between;
+.links,.credits { margin-top:20px }
+.links { display:grid; grid-template-columns:2fr 3fr; padding:0 }
+.links a {
+  display:grid;
+  grid-template-columns:auto 1fr auto;
   align-items:center;
-  flex-wrap:wrap;
-  gap:16px;
-  margin-top:20px;
+  gap:14px;
+  padding:22px;
+  font-size:14px;
+  border-radius:inherit;
 }
-.repository .row { gap:14px }
-.repository h2 { font-size:18px }
-.repository a:hover { text-decoration:underline }
+.links a + a { border-left:1px solid var(--line); border-radius:0 19px 19px 0 }
+.links a:hover { background:var(--tint) }
+.links strong { display:block; font-size:16px; margin-bottom:4px; color:var(--ink) }
+.credits h2 { margin-bottom:14px }
+.credits a:hover { text-decoration:underline }
+.credits dl {
+  display:flex;
+  flex-wrap:wrap;
+  gap:16px 48px;
+  margin-top:20px;
+  padding-top:18px;
+  border-top:1px solid var(--line);
+}
+.credits dt { font-size:13px; color:var(--sub) }
+.credits dd { margin-top:4px; font-weight:600 }
+@media(max-width:760px) {
+  .links { grid-template-columns:1fr }
+  .links a { padding:16px; gap:10px }
+  .links a + a { border-left:0; border-top:1px solid var(--line); border-radius:0 0 15px 15px }
+}
 @media(max-width:650px) {
   .intro { grid-template-columns:1fr; padding:22px; gap:12px }
   [data-art] { grid-row:1 }
   .art { height:145px }
-  .repository { padding:16px; gap:8px }
-  .repository .row { gap:8px }
-  .repository h2 { font-size:16px }
 }
