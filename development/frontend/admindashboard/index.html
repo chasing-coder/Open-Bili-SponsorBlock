@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>open bili SponsorBlock(OBSB) 管理后台</title>
+<link rel="stylesheet" href="../assets/ui.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body data-page="admindashboard">
+<main>
+  <div class="heading admin-title">
+    <h1>管理后台</h1>
+    <div class="row">
+      <span id="operator" class="pill" hidden></span>
+      <button id="logout" type="button" hidden>退出后台</button>
+    </div>
+  </div>
+  <p id="notice" role="status" hidden></p>
+  <section id="sign-in" class="panel" hidden>
+    <span class="tile" data-icon="lock"></span>
+    <h2>管理员登录</h2>
+    <p class="muted">请输入管理员名和身份验证器中的 6 位动态码。</p>
+    <form id="login" class="stack">
+      <label>管理员名 <input placeholder="管理员名" name="operator" autocomplete="username" maxlength="64" required></label>
+      <label>TOTP 动态码 <input placeholder="000000" name="code" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required></label>
+      <button class="primary">登录后台</button>
+    </form>
+  </section>
+  <div id="workspace" hidden>
+    <nav class="row" aria-label="管理功能">
+      <button type="button" data-icon="pending" data-section="pending" aria-current="page">片段审核</button>
+      <button type="button" data-icon="records" data-section="records">片段管理</button>
+      <button type="button" data-icon="spark" data-section="training-feedback">AI 训练反馈</button>
+      <button type="button" data-icon="user" data-section="users">用户管理</button>
+      <button type="button" data-icon="code" data-section="policies">Lua 策略</button>
+      <button type="button" data-icon="key" data-section="oauth">OAuth 登录</button>
+      <button type="button" data-icon="clock" data-section="audit">操作记录</button>
+    </nav>
+    <section id="pending" class="panel">
+      <div class="row split"><h2>待审核片段</h2><button type="button" data-icon="refresh" id="refresh-pending">刷新</button></div>
+      <div id="pending-rows" class="collection"></div>
+    </section>
+    <section id="records" class="panel" hidden>
+      <div class="row split">
+        <h2>片段管理</h2>
+        <button class="primary" type="button" data-icon="plus" id="new-record">新增人工片段</button>
+      </div>
+      <form class="row" id="record-search">
+        <input aria-label="BV" class="narrow" name="videoID" placeholder="BV" pattern="BV[A-Za-z0-9]{10}" maxlength="12">
+        <input aria-label="CID" class="narrow" name="cid" placeholder="CID" inputmode="numeric" pattern="[1-9][0-9]{0,19}" maxlength="20">
+        <input aria-label="片段 UUID" name="uuid" placeholder="UUID" maxlength="128">
+        <button>搜索</button>
+      </form>
+      <p id="record-empty" class="muted">填入 BV、CID 或 UUID 搜索。</p>
+      <div class="scroll scratch" id="record-table" hidden>
+        <table>
+          <thead><tr><th>视频</th><th>来源</th><th>片段</th><th>状态</th><th>操作</th></tr></thead>
+          <tbody id="record-rows"></tbody>
+        </table>
+      </div>
+      <div class="row scratch">
+        <button type="button" id="prev-records" disabled>上一页</button>
+        <button type="button" id="next-records" disabled>下一页</button>
+        <button type="button" id="purge-records" class="danger" hidden>删除全部记录</button>
+      </div>
+    </section>
+    <section id="training-feedback" class="panel" hidden>
+      <h2>AI 训练反馈</h2>
+      <form class="row" id="training-feedback-search">
+        <input aria-label="反馈 BV" class="narrow" name="video_id" placeholder="BV" pattern="BV[A-Za-z0-9]{10}" maxlength="12">
+        <input aria-label="反馈 CID" class="narrow" name="cid" placeholder="CID" inputmode="numeric" pattern="[1-9][0-9]{0,19}" maxlength="20">
+        <select aria-label="反馈类型" name="kind">
+          <option value="">所有类型</option>
+          <option value="downvote">AI 点踩</option>
+          <option value="override">人工覆盖</option>
+        </select>
+        <select aria-label="反馈状态" name="status">
+          <option value="">所有状态</option>
+          <option value="applied">已生效</option>
+          <option value="quarantined">风控隔离</option>
+        </select>
+        <button>查询</button>
+      </form>
+      <p id="training-feedback-empty" class="muted" hidden>没有匹配的反馈。</p>
+      <div class="scroll scratch" id="training-feedback-table" hidden>
+        <table>
+          <thead><tr><th>反馈</th><th>视频</th><th>提交者</th><th>片段对照</th></tr></thead>
+          <tbody id="training-feedback-rows"></tbody>
+        </table>
+      </div>
+      <div class="row scratch">
+        <button type="button" id="training-feedback-prev" disabled>上一页</button>
+        <button type="button" id="training-feedback-next" disabled>下一页</button>
+      </div>
+    </section>
+    <section id="users" class="panel" hidden>
+      <h2>用户管理</h2>
+      <form class="row" id="find-user">
+        <input aria-label="用户 ID" name="id" class="narrow" type="number" min="0" max="9007199254740991" placeholder="用户 ID" required>
+        <button>查找</button><button type="button" id="all-users">全部用户</button>
+      </form>
+      <div id="user-rows" class="collection"></div>
+      <div class="row"><button type="button" id="prev-users">上一页</button><button type="button" id="next-users">下一页</button></div>
+    </section>
+    <section id="policies" class="panel" hidden>
+      <h2>Lua 策略</h2>
+      <div class="row">
+        <select id="policy-select" aria-label="策略模板"></select>
+        <select id="version-select" aria-label="策略版本"></select>
+        <button type="button" id="activate">启用所选版本</button>
+        <button type="button" id="new-policy">新建策略</button>
+        <button type="button" id="delete-policy" class="danger" disabled>删除模板</button>
+        <small id="policy-usage" class="muted"></small>
+      </div>
+      <form id="policy-form" class="stack scratch">
+        <label>策略名称 <input name="name" maxlength="60" required></label>
+        <label>Lua 脚本 <textarea name="script" spellcheck="false" aria-describedby="policy-submissions" required></textarea></label>
+        <small id="policy-submissions" class="muted"><code>submit = false</code> 禁止投稿。将策略分配给 #0 可控制匿名投稿。</small>
+        <small class="muted">Lua 可读取 <code>facts.system.queue_depth</code> 和 <code>facts.system.load_level</code>。AI 探测后可读取 <code>facts.video.duration</code> 和 <code>facts.video.has_subtitle</code>，探测前这两个视频字段为 <code>nil</code>。</small>
+        <div><button class="primary">发布并启用新版本</button></div>
+      </form>
+    </section>
+    <section id="oauth" class="panel" hidden>
+      <h2>OAuth 登录</h2>
+      <form id="oauth-form" class="stack" autocomplete="off">
+        <label>公开服务地址 <input name="public_url" type="url" maxlength="2048" placeholder="https://sb.example.com"></label>
+        <div class="oauth-grid">
+          <fieldset>
+            <legend>GitHub</legend>
+            <label class="row"><input name="github_enabled" type="checkbox"> 启用 GitHub 登录</label>
+            <label>Client ID <input name="github_id" maxlength="1024" spellcheck="false"></label>
+            <label>Client Secret <input name="github_secret" type="password" maxlength="1024" autocomplete="new-password" spellcheck="false"></label>
+            <label>Authorization callback URL <input id="github-callback" readonly class="mono"></label>
+          </fieldset>
+          <fieldset>
+            <legend>Google</legend>
+            <label class="row"><input name="google_enabled" type="checkbox"> 启用 Google 登录</label>
+            <label>Client ID <input name="google_id" maxlength="1024" spellcheck="false"></label>
+            <label>Client Secret <input name="google_secret" type="password" maxlength="1024" autocomplete="new-password" spellcheck="false"></label>
+            <label>Authorized redirect URI <input id="google-callback" readonly class="mono"></label>
+          </fieldset>
+        </div>
+        <div class="row">
+          <button class="primary" id="save-oauth" disabled>保存 OAuth 设置</button>
+          <button type="button" id="reload-oauth">重新读取</button>
+        </div>
+      </form>
+    </section>
+    <section id="audit" class="panel" hidden>
+      <h2>操作记录</h2>
+      <div class="scroll"><table>
+        <thead><tr><th>时间</th><th>操作者</th><th>操作</th><th>目标</th><th>详情</th></tr></thead>
+        <tbody id="audit-rows"></tbody>
+      </table></div>
+      <div class="row scratch"><button type="button" id="new-audit">最新</button><button type="button" id="older-audit">更早</button></div>
+    </section>
+  </div>
+</main>
+<dialog id="record-editor" aria-labelledby="record-editor-heading">
+  <h2 id="record-editor-heading">片段</h2>
+  <form id="record-form" class="stack">
+    <div class="editor-fields">
+      <label>BV <input name="videoID" pattern="BV[A-Za-z0-9]{10}" maxlength="12" required></label>
+      <label>CID <input name="cid" inputmode="numeric" pattern="[1-9][0-9]{0,19}" maxlength="20" required></label>
+    </div>
+    <div class="editor-fields">
+      <label>动作 <select name="action_type">
+        <option value="skip">跳过</option><option value="mute">静音</option>
+        <option value="full">整个视频</option><option value="poi">时间点</option>
+      </select></label>
+      <label>分类 <select name="category" required></select></label>
+    </div>
+    <div class="editor-fields">
+      <label>开始（秒） <input name="start" type="number" min="0" step="any" required></label>
+      <label>结束（秒） <input name="end" type="number" min="0" step="any" required></label>
+      <label>视频时长（秒） <input name="video_duration" type="number" min="0" step="any" required></label>
+    </div>
+    <div class="row" id="record-flags">
+      <label class="row"><input name="hidden" type="checkbox"> 隐藏片段</label>
+      <label class="row"><input name="locked" type="checkbox"> 锁定投票</label>
+    </div>
+    <p class="error" id="record-editor-error" role="alert" hidden></p>
+    <div class="row">
+      <button class="primary">保存</button>
+      <button type="button" id="cancel-record">取消</button>
+    </div>
+  </form>
+</dialog>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

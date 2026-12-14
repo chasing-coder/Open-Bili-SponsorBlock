@@ -1,0 +1,64 @@
+#connection::before,.state::before { content:""; height:7px; width:7px; background:currentColor; border-radius:50% }
+#connection[data-status=ok]::before { box-shadow:0 0 0 4px #00b59522 }
+#connection[data-status=error] { background:var(--sand); color:var(--red) }
+#refresh { padding:10px }
+.stats { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin:26px 0 }
+.stats .panel { position:relative; overflow:hidden; padding:24px 28px }
+.stats .panel::after {
+  content:""; position:absolute; width:148px; height:148px; bottom:-72px; right:-24px;
+  background:repeating-radial-gradient(circle, transparent 0 8px,currentColor 9px 10px); opacity:.12;
+}
+.stats .panel:nth-child(1) { color:var(--blue) }
+.stats .panel:nth-child(2) { color:var(--accent) }
+.stats .panel:nth-child(3) { color:var(--amber) }
+dt { display:flex; align-items:center; gap:13px; font-weight:550; color:var(--sub) }
+dd { margin-top:14px; color:var(--ink); font:700 38px/1.15 system-ui; letter-spacing:-.03em; font-variant-numeric:tabular-nums }
+.details { padding:0; overflow:hidden }
+.details .heading { padding:22px 26px; gap:16px }
+.details .heading:last-child { font-size:13px; padding-block:16px; border-top:1px solid var(--line) }
+#count { display:inline-block; background:var(--soft); padding:3px 10px; color:var(--sub); border-radius:9px; font-size:14px; vertical-align:middle }
+.filters label { position:relative }
+.filters .icon { color:var(--sub); position:absolute; left:13px; top:12px }
+#search { padding-left:40px; width:255px }
+th,td { padding-inline:26px }
+.table-scroll { overflow-x:auto }
+.identifier { font:14px ui-monospace,Consolas,monospace }
+.actor { max-width:220px }
+.actor-id { display:block; color:var(--sub); font-size:12px; margin-top:4px }
+.state { display:inline-flex; align-items:center; gap:6px; padding:4px 10px; font-size:13px; border-radius:18px; white-space:nowrap }
+.queued { color:var(--blue); background:var(--sky) }
+.running { color:var(--accent); background:var(--tint) }
+.cooldown { color:var(--amber); background:var(--sand) }
+.empty { text-align:center; color:var(--sub); padding:34px }
+.empty .art { height:112px; margin:0 auto 12px }
+tr:has(.empty):hover { background:transparent }
+@media(max-width:800px) {
+  .stats { gap:8px; margin:18px 0 }
+  .stats .panel { padding:15px 10px }
+  .stats .panel::after { display:none }
+  dt { font-size:13px; gap:4px; flex-direction:column }
+  dd { font-size:clamp(17px,5vw,26px); text-align:center; margin-top:9px }
+  .tile { width:35px; height:35px }
+  .details .heading { padding:16px }
+  .filters { width:100%; flex-wrap:nowrap }
+  .filters label { flex:1 }
+  #search { width:100%; padding-right:4px }
+  #status { padding-inline:6px }
+  table,tbody,td { display:block }
+  thead { display:none }
+  tr { display:grid; padding:15px; grid-template-columns:1fr auto; gap:6px; border-top:1px solid var(--line); align-items:center }
+  td { padding:0; border:none; font-size:13px }
+  td:nth-child(2)::before { content:"CID " }
+  td:nth-child(2),td:nth-child(5) { color:var(--sub) }
+  td:nth-child(3) { grid-column:1/-1 }
+  .actor-id { display:inline; margin-left:8px }
+  td:nth-child(4) { grid-area:1/2; justify-self:end }
+  td:nth-child(5) { grid-area:2/2; text-align:right }
+  .empty { grid-column:1/-1; padding:20px 0 }
+}
+@media(max-width:400px) {
+  .filters { flex-wrap:wrap }
+  .filters label { flex-basis:100% }
+  #status { width:100% }
+  main>header h1 { font-size:20px }
+}

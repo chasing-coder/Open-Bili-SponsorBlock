@@ -1,0 +1,34 @@
+# 生产配置位于 production/obsb.toml。未配置外部推理程序时仅使用已有片段和人工标注。
+# 相对文件路径以配置文件所在目录为基准。
+# listen = "127.0.0.1:8081"
+# database = "sponsorblock.sqlite3"
+# training_feedback_database = "training-feedback.sqlite3"
+# cache_mib = 700
+# trusted_proxy_ip = "127.0.0.1"
+
+# [analysis]
+# parallelism = 3
+# model_dir = "../../private/inference"
+# subtitle_dir = "../../private/subtitles"
+# python = "../../private/venv/Scripts/python.exe"
+# asr_device = "cuda"
+# asr_model = "small"
+# asr_cache_dir = "../../private/asr-cache"
+# bigru_device = "auto"
+# cuda_dll_dirs = ['D:\CUDA\bin']
+
+# 运行 obsb.cmd admin setup ops 会写入该管理员的 TOTP 密钥。
+# [admin.totp]
+# ops = "生成的Base32密钥"
+
+# 可以在管理后台的「OAuth 登录」页面填写并启用应用。
+# [oauth]
+# public_url = "https://sb.example.com"
+# [oauth.github]
+# enabled = false
+# client_id = ""
+# client_secret = ""
+# [oauth.google]
+# enabled = false
+# client_id = ""
+# client_secret = ""

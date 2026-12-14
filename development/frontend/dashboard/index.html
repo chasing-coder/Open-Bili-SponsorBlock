@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 分析队列 · open bili SponsorBlock(OBSB)</title>
+  <link rel="stylesheet" href="../assets/ui.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body data-page="dashboard">
+  <main>
+    <header class="heading">
+      <h1>AI 分析队列</h1>
+      <div class="row">
+        <span class="pill" id="connection" role="status">正在连接</span>
+        <button id="refresh" type="button" data-icon="refresh" aria-label="立即刷新" title="立即刷新"></button>
+      </div>
+    </header>
+    <dl class="stats">
+      <div class="panel"><dt><span class="tile blue" data-icon="clock"></span>排队中</dt><dd id="queued">—</dd></div>
+      <div class="panel"><dt><span class="tile" data-icon="spark"></span>处理中</dt><dd id="running">—</dd></div>
+      <div class="panel"><dt><span class="tile amber" data-icon="timer"></span>重试冷却</dt><dd id="cooldown">—</dd></div>
+    </dl>
+    <section class="panel details" aria-labelledby="jobs-heading">
+      <div class="heading">
+        <h2 id="jobs-heading">任务列表 <span id="count"></span></h2>
+        <div class="row filters">
+          <label data-icon="search"><input type="search" id="search" placeholder="搜索 BV、CID 或触发人" aria-label="搜索任务"></label>
+          <select id="status" aria-label="筛选状态">
+            <option value="">全部状态</option><option value="queued">排队中</option>
+            <option value="running">处理中</option><option value="cooldown">重试冷却</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th scope="col">BV</th><th scope="col">CID</th><th scope="col">触发人</th><th scope="col">状态</th><th scope="col">时间</th></tr>
+          </thead>
+          <tbody id="jobs">
+            <tr><td colspan="5" class="empty">正在读取队列</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="heading muted"><span>每 3 秒自动刷新</span><time id="updated"></time></div>
+    </section>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

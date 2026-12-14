@@ -1,0 +1,10 @@
+[workspace]
+members = [
+    "development/backend",
+    "development/training-feedback",
+]
+default-members = ["development/backend"]
+resolver = "3"
+
+[workspace.dependencies]
+rusqlite = { version = "0.37", features = ["bundled"] }

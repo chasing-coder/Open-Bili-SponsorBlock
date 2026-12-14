@@ -1,0 +1,32 @@
+main { max-width:920px }
+.intro {
+  display:grid;
+  grid-template-columns:1.6fr 1fr;
+  align-items:center;
+  gap:28px;
+  padding:clamp(28px,5vw,56px);
+  background:linear-gradient(110deg,var(--panel) 42%,var(--tint));
+}
+.product { color:var(--accent); font-size:14px; font-weight:650 }
+h1 { margin:12px 0 20px; font-size:clamp(28px,4vw,40px) }
+.muted { line-height:1.9 }
+.muted + .muted { margin-top:12px }
+.repository {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:16px;
+  margin-top:20px;
+}
+.repository .row { gap:14px }
+.repository h2 { font-size:18px }
+.repository a:hover { text-decoration:underline }
+@media(max-width:650px) {
+  .intro { grid-template-columns:1fr; padding:22px; gap:12px }
+  [data-art] { grid-row:1 }
+  .art { height:145px }
+  .repository { padding:16px; gap:8px }
+  .repository .row { gap:8px }
+  .repository h2 { font-size:16px }
+}

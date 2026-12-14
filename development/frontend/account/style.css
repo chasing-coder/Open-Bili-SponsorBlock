@@ -1,0 +1,41 @@
+#login { width:min(100%,450px); margin:6vh auto; text-align:center; padding:36px }
+#login .tile { width:56px; height:56px; border-radius:18px }
+#login h1 { margin:18px 0 8px; font-size:24px }
+#login p { font-size:14px }
+#login .actions { display:grid; gap:12px; margin-top:24px }
+#login .btn { padding:13px; font-size:15px }
+#login .back { display:inline-block; font-size:14px; margin-top:20px }
+#github { background:#19273b; color:white; border-color:#344760 }
+#github:hover { background:#31465f }
+#google b { color:#4285f4; font:bold 21px/1 Arial }
+#guest-text { display:block; color:var(--sub); margin-top:18px }
+.account-grid { display:grid; grid-template-columns:1fr 1.1fr; gap:20px; align-items:start }
+.account-grid:has(#account[hidden]) { display:none }
+#account { grid-row:1 / span 3; min-width:0 }
+#account>.row { flex-wrap:nowrap }
+#account .actions { margin-block:20px; gap:7px }
+#account .actions>* { font-size:13px; padding:7px 10px }
+#logout,#credentials button:last-child { color:var(--red) }
+.ai-quota { padding:20px; border-radius:14px; background:var(--tint) }
+.ai-quota-heading,.ai-quota-values { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:5px }
+#refresh-quota { background:transparent; border:none; padding:0; color:var(--accent) }
+.ai-quota-values { margin-top:18px; font-size:14px }
+progress { width:100%; height:9px; accent-color:var(--accent); border:0; border-radius:8px; overflow:hidden }
+progress::-webkit-progress-bar { background:var(--panel) }
+progress::-webkit-progress-value { background:var(--accent) }
+.ai-quota p,.queue-privacy p,#new-secret p { color:var(--sub); font-size:13px; margin-top:8px }
+#profile { display:flex; align-items:end; gap:10px; margin:24px 0 }
+#profile label,#new-secret input { flex:1 }
+.queue-privacy { border-top:1px solid var(--line); padding-top:20px }
+#create { display:grid; gap:15px; margin-top:20px }
+#credentials { list-style:none; padding:0; margin-top:14px }
+#credentials li { display:flex; gap:8px; align-items:center; padding-block:13px; border-top:1px solid var(--line); font-size:14px }
+#credentials li span { flex:1 }
+#credentials button { padding:6px 10px }
+#new-secret { border-color:var(--accent) }
+#new-secret label { margin-block:14px 5px }
+@media(max-width:760px) {
+  #login { margin:3vh auto; padding:24px }
+  .account-grid { grid-template-columns:1fr }
+  #account { grid-row:auto }
+}

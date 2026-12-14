@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 454 28" width="454" height="28" role="img" aria-label="Rust 2024, Axum 0.8, SQLite WAL, Apache 2.0">
+  <g fill="#fff" text-anchor="middle" font-family="Verdana,Arial,sans-serif" font-size="12" font-weight="600">
+    <rect width="98" height="28" rx="7" fill="#263b51"/>
+    <text x="49" y="18.5">Rust 2024</text>
+    <rect x="106" width="98" height="28" rx="7" fill="#007e78"/>
+    <text x="155" y="18.5">Axum 0.8</text>
+    <rect x="212" width="116" height="28" rx="7" fill="#3266a8"/>
+    <text x="270" y="18.5">SQLite WAL</text>
+    <rect x="336" width="118" height="28" rx="7" fill="#6650ad"/>
+    <text x="395" y="18.5">Apache 2.0</text>
+  </g>
+</svg>

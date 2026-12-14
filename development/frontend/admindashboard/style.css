@@ -1,0 +1,77 @@
+:root { --width:1280px }
+.admin-title { margin-bottom:25px }
+#sign-in { width:min(100%,440px); margin:6vh auto; padding:38px; text-align:center }
+#sign-in .tile { width:56px; height:56px; border-radius:18px }
+#sign-in h2 { margin:18px 0 8px; font-size:24px }
+#sign-in p { font-size:14px }
+#login { margin-top:28px; text-align:left }
+#login input,#login button { padding:12px 16px; font-size:16px }
+#login input[name=code] { letter-spacing:.35em }
+#login button { margin-top:6px }
+#workspace { display:grid; grid-template-columns:200px minmax(0,1fr); gap:24px; align-items:start }
+#workspace nav {
+  display:grid; gap:6px; position:sticky; top:20px; padding:12px; border-radius:18px;
+  background:var(--panel); border:1px solid var(--line); box-shadow:var(--shadow);
+}
+#workspace nav button { justify-content:start; color:var(--sub); background:transparent; border-color:transparent; gap:13px; padding:13px 15px }
+#workspace nav button[aria-current],#workspace nav button[aria-current]:hover:not(:disabled) { color:var(--accent); background:var(--tint); border-color:transparent }
+#workspace .panel { min-height:395px }
+.panel>h2,.panel>.split,dialog>h2 { margin-bottom:22px }
+#notice { font-size:14px; overflow-wrap:anywhere }
+#notice.error { border-left:4px solid var(--red) }
+.collection { display:grid; gap:14px; margin:20px 0 }
+.entry { display:grid; gap:12px; padding:18px; border:1px solid var(--line); border-radius:14px; font-size:14px; min-width:0 }
+.entry .row { min-width:0 }
+.entry>.split a { font-weight:650; font-size:16px }
+.entry button,td button { font-size:13px; padding:7px 10px }
+.entry button.danger,#purge-records { margin-left:auto }
+.entry .mono { font-size:13px }
+.entry .row button.danger:only-child { margin-left:0 }
+.collection>p:only-child,.panel>p.muted {
+  padding:70px 20px; background:var(--soft); text-align:center; border-radius:15px;
+  border:1px dashed var(--line); margin-top:18px; font-size:14px;
+}
+.narrow { width:148px }
+.panel>form.row button:first-of-type { background:var(--tint); color:var(--accent); border-color:transparent }
+.scratch { margin-top:18px }
+textarea { resize:vertical; min-height:340px; background:#122132; color:#d0f7ee; font-size:14px; line-height:1.75; padding:18px; tab-size:2 }
+dialog { width:min(550px,94%); max-height:92dvh; color:var(--ink) }
+dialog::backdrop { background:#0a1d34a1; backdrop-filter:blur(4px) }
+.editor-fields,.oauth-grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr)) }
+.oauth-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)) }
+fieldset { display:grid; gap:16px; padding:20px; border:1px solid var(--line); border-radius:14px; min-width:0; margin:0 }
+legend { font-size:16px; font-weight:650; padding:0 8px }
+.record-id { display:block; margin-top:5px }
+table { min-width:710px }
+td { vertical-align:top; min-width:94px; max-width:300px; overflow-wrap:anywhere }
+td:first-child { min-width:165px }
+td:last-child { min-width:155px }
+#training-feedback-table td:last-child { min-width:235px }
+#record-table td:last-child { min-width:170px }
+@media(max-width:950px) {
+  #workspace { display:block }
+  #workspace nav { grid-template-columns:repeat(7,minmax(0,1fr)); position:static; margin-bottom:16px; gap:4px; padding:8px }
+  #workspace nav button { flex-direction:column; padding:9px 0; gap:4px; font-size:13px }
+}
+@media(max-width:700px) {
+  #workspace nav { grid-template-columns:repeat(4,minmax(0,1fr)); padding:5px; gap:2px }
+  #workspace nav button { font-size:12px; letter-spacing:-.025em }
+  #sign-in { padding:24px; margin:3vh auto }
+  .admin-title { margin-bottom:16px }
+  #workspace .panel { padding:16px; min-height:auto }
+  .panel>form.row input,.panel>form.row select { flex:1 1 115px }
+  .panel>.split { gap:12px }
+  .panel>.split button { font-size:13px }
+  .entry { padding:12px }
+  #operator { max-width:140px }
+  fieldset { padding:14px }
+  .scroll { border:none }
+  table,tbody,tr,td { display:block; min-width:0; max-width:none }
+  thead { display:none }
+  tr { padding:14px; border:1px solid var(--line); border-radius:12px }
+  tr+tr { margin-top:12px }
+  .scroll table tr td { display:grid; grid-template-columns:65px minmax(0,1fr); min-width:0; padding:10px 0 }
+  td:first-child { border-top:none }
+  td::before { content:attr(data-label); color:var(--sub); font-size:13px }
+  td>* { grid-column:2 }
+}

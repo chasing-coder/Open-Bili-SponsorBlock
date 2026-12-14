@@ -1,0 +1,12 @@
+listen = "127.0.0.1:8082"
+database = "sponsorblock.sqlite3"
+training_feedback_database = "training-feedback.sqlite3"
+cache_mib = 64
+
+[analysis]
+parallelism = 1
+asr_cache_dir = ".asr-cache"
+
+# Do not inherit production login credentials from the environment.
+[admin.totp]
+[oauth]

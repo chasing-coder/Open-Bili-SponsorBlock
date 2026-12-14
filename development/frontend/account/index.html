@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>open bili SponsorBlock(OBSB) 用户中心</title>
+  <link rel="stylesheet" href="../assets/ui.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body data-page="account">
+  <main>
+    <p id="message" role="status">正在读取账号…</p>
+    <section class="panel" id="login" hidden>
+      <span class="tile" data-icon="user"></span>
+      <h1>登录用户中心</h1>
+      <p class="muted">管理客户端凭证、查看 AI 配额和设置队列隐私。</p>
+      <div class="actions">
+        <a class="btn" id="github" hidden>
+          <svg viewBox="0 0 24 24" class="icon" fill="currentColor" aria-hidden="true"><path d="M12 .6a11.6 11.6 0 0 0-3.7 22.6c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1.1 1.9 2.8 1.4 3.5 1 .1-.7.4-1.2.7-1.5-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11 11 0 0 1 5.9 0c2.2-1.5 3.2-1.2 3.2-1.2.7 1.6.3 2.8.2 3.1.8.8 1.2 1.9 1.2 3.2 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .6"/></svg>
+          GitHub 登录
+        </a>
+        <a class="btn" id="google" hidden><b>G</b>Google 登录</a>
+      </div>
+      <small id="guest-text"></small>
+      <a class="back" href="../">返回首页</a>
+    </section>
+    <div class="account-grid">
+      <section class="panel" id="account" hidden>
+        <div class="row"><span class="tile" data-icon="user"></span><div><h2 id="name"></h2><small class="muted" id="account-id"></small></div></div>
+        <div class="actions">
+          <a class="btn" id="switch-github" hidden>切换 GitHub 账号</a>
+          <a class="btn" id="switch-google" hidden>切换 Google 账号</a>
+          <button id="logout" type="button">退出登录</button>
+        </div>
+        <div class="ai-quota">
+          <div class="ai-quota-heading">
+            <h3 id="ai-quota-title">今日 AI 配额</h3>
+            <button id="refresh-quota" type="button">刷新配额</button>
+          </div>
+          <div class="ai-quota-values" role="status">
+            <span>已用 <strong id="ai-quota-used"></strong></span>
+            <span id="ai-quota-remaining"></span>
+          </div>
+          <progress id="ai-quota-progress" aria-labelledby="ai-quota-title" max="1" value="0"></progress>
+          <p>每天北京时间 08:00 重置（UTC 00:00）。</p>
+        </div>
+        <form id="profile">
+          <label>昵称 <input name="name" maxlength="160" required></label>
+          <button class="primary">保存昵称</button>
+        </form>
+        <div class="queue-privacy">
+          <label><input id="queue-user-id" type="checkbox" aria-describedby="queue-privacy-detail"> 在 AI 队列中显示我的昵称和账号 ID</label>
+          <p id="queue-privacy-detail">关闭后，公开队列中的触发人显示为「侠名」。</p>
+        </div>
+      </section>
+      <section class="panel" id="new-secret" hidden>
+        <h2>保存新凭证</h2>
+        <p>Token 只在这里显示一次。请将它填入客户端的「用户 ID」。需要触发 AI 时，同时填写下方的服务器地址。</p>
+        <label for="token">用户 ID</label><div class="row"><input id="token" readonly><button type="button" data-copy="token" data-icon="copy">复制</button></div>
+        <label for="server">服务器地址</label><div class="row"><input id="server" readonly><button type="button" data-copy="server" data-icon="copy">复制</button></div>
+      </section>
+      <section class="panel" id="manage" hidden>
+        <h2 class="row" data-icon="key">新建凭证</h2>
+        <form id="create">
+          <label>名称 <input name="label" required maxlength="60" placeholder="例如 手机"></label>
+          <label><input name="ai" type="checkbox" checked> 允许发起 AI 分析</label>
+          <label><input name="write" type="checkbox" checked> 允许提交、投票和上报</label>
+          <button class="primary" data-icon="plus">创建凭证</button>
+        </form>
+      </section>
+      <section class="panel" id="existing" hidden>
+        <h2 class="row" data-icon="shield">我的凭证</h2>
+        <ul id="credentials"></ul>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
